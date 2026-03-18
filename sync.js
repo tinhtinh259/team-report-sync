@@ -17,7 +17,7 @@ async function run() {
   const data = xlsx.utils.sheet_to_json(sheet)
 
   const rows = data
-    .filter(row => row.synced === false)
+    .filter(row => row.synced === false || row.synced === 'FALSE')
     .map(row => ({
       name: row.name,
       report: row.report,
